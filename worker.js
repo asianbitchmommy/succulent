@@ -48,8 +48,10 @@ export default {
       }
     }
 
-    return new Response("SUCCULENT API is running.", {
-      status: 404
-    });
+    if (url.pathname.startsWith("/api/")) {
+  return new Response("API route not found.", { status: 404 });
+}
+
+return env.ASSETS.fetch(request);
   }
 };
